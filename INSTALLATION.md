@@ -204,7 +204,8 @@ If you're setting up a new Notion database, it should include these properties:
 | Property | Type | Required |
 |---|---|---|
 | Title | Title | ✅ |
-| Status | Select | ✅ |
+| Reading Status | Select | ✅ |
+| Source Quality | Select | ✅ |
 | Typ | Select | ✅ |
 | Topics | Multi-Select | ✅ |
 | UseCase | Multi-Select | ✅ |
@@ -212,12 +213,13 @@ If you're setting up a new Notion database, it should include these properties:
 | Summary | Rich Text | ✅ |
 | Authors | Rich Text | ✅ |
 | Publication | Date | ✅ |
-| PDF_Link | URL | ✅ |
-| Google Drive File | URL | Optional |
+| Primary Source Link | URL | ✅ |
+| PDF_Link | URL | Optional |
+| Themen | Relation | Optional |
 | NotebookLM | URL | Optional |
 | Notes | Rich Text | Optional |
 | Rating | Select | Optional |
-| LearningItems | Rich Text | Optional |
+| LearningItems | Relation | Optional |
 
 See `references/notion-fields.md` for detailed field definitions and allowed values.
 

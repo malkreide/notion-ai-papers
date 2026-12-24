@@ -17,7 +17,7 @@ description: >
 
 # Notion AI Papers Integration
 
-Dieser Skill ermöglicht die systematische Analyse von AI-Research-Papers und deren strukturierte Integration in die Notion-Datenbank "AI Papers & Resources".
+Dieser Skill ermöglicht die systematische Analyse von AI-Research-Papers und deren strukturierte Integration in die Notion-Datenbank «AI Source Library - externe Quellen» (früher "AI Papers & Resources").
 
 ## Workflow-Übersicht
 
@@ -32,6 +32,8 @@ Dieser Skill ermöglicht die systematische Analyse von AI-Research-Papers und de
 **Vor Beginn der Arbeit immer lesen:**
 - `references/user-context.md` - Rolle, Perspektiven und Fokusgebiete des Users
 - `references/notion-fields.md` - Vollständige Felddefinitionen und Qualitätskriterien
+
+Weichen die Feldnamen dort von diesem SKILL.md ab, gilt dieses SKILL.md. Vor dem ersten Eintrag das Schema der Datenbank mit `notion-fetch` prüfen; fehlt ein Feld, melden statt raten.
 
 ## Schritt 1: Paper-Identifikation
 
@@ -76,17 +78,23 @@ Verwende `web_fetch` Tool um Paper-Seiten zu laden. Extrahiere:
 - **Title**: Vollständiger, exakter Titel
 - **Authors**: Alle Autoren, kommasepariert (z.B. "Müller M, Schmidt A, Weber T")
 - **Publication**: Datum im Format DD/MM/YYYY (z.B. "15/03/2024")
-- **PDF_Link**: Original arXiv/DOI/Publisher-Link (z.B. "https://arxiv.org/abs/2403.12345")
+- **Primary Source Link**: Originalseite bei arXiv, DOI oder Publisher (z.B. "https://arxiv.org/abs/2403.12345")
+- **PDF_Link**: Direkter Link zur Datei: PDF-Link der Quelle oder der Google Drive Link vom User. Gibt es keinen, leer lassen
 
 ### Klassifikation (siehe `references/notion-fields.md` für Details)
 
 **Typ**: Wähle aus: Paper, Article, Study, Course, Video
 - Standard: "Paper" für wissenschaftliche Publikationen
 
-**Status**: Immer "To Read" setzen
+**Reading Status**: Immer "To Read" setzen. Das Feld `Status` (Exploring, Using, Mastered, Discontinued) gilt für Tools und bleibt leer.
+
+**Source Quality** (Select, genau eine Option): Primärquelle (Originalpaper oder -studie), Institutionell (Behörde, Hochschule, Organisation), Fachmedium, Expert/Practitioner, Social/Newsletter, Unklar
 
 **Topics** (Multi-Select, alle zutreffenden wählen):
-- NLP, Computer Vision, Machine Learning, AI Ethics, LLM, Transformer, Deep Learning, Reinforcement Learning, Multimodal
+- Technik: NLP, Computer Vision, Machine Learning, LLM, Transformer, Deep Learning, Reinforcement Learning, Multimodal, Agentic AI, Generative AI, Automation
+- Bildung: AI in Education, Bildung, AI Literacy, Educational Policy, Student Assessment, Assessment, Automated Grading, Teacher Training & Support, Classroom Applications, Learning Analytics, Educational Data Analytics, Data Privacy in Schools
+- Übergreifend: AI Ethics, Governance, Organizational AI Adoption, Research, Evaluation
+- Nur bestehende Optionen verwenden, keine neuen anlegen
 - Berücksichtige sowohl technische Methoden als auch Anwendungsdomäne
 
 **UseCase** (Multi-Select, 1-3 wählen):
@@ -103,6 +111,15 @@ Verwende `web_fetch` Tool um Paper-Seiten zu laden. Extrahiere:
 - Researchers: Wissenschaftliche Tiefe
 - General: Breite Anwendbarkeit
 - Students: Lernmaterialien
+- Educators: Lehrpersonen, Schulleitungen, pädagogische Fachstellen
+
+**Themen** (Relation zum Themen-Hub, 1-3 Einträge):
+- Auswahl vor dem ersten Paper laden, nicht aus dem Gedächtnis. Die Relation `Themen` im Schema der Datenbank (`notion-fetch`) nennt die Data Source des Themen-Hubs. Diese mit `notion-query-data-sources` (SQL) abfragen, Felder `url`, `Name`, `Typ`, `Fokus`, `Beschreibung`, mit `"Typ" IN ('Hub','Subthema')`. Stand 24.12.2026 gibt es 18 Hubs. Einträge mit `Fokus` «Archiv» nicht verwenden.
+- Nach dem Hauptbeitrag des Papers wählen, nicht nach jedem erwähnten Stichwort. Mindestens ein Eintrag hat `Typ` «Hub»; ein Subthema nur ergänzen, wenn es genauer trifft.
+- «AI Evaluation, Evals & Benchmarking» nur, wenn das Paper hauptsächlich Modelle oder KI-Systeme prüft (Benchmark, Evaluationsmethode, Red Teaming). Wirkungsstudien im Unterricht gehören zu «AI in Education».
+- Passt kein Hub, das Feld leer lassen und in der Übersicht nennen. Keine neuen Themen anlegen.
+
+**Primär-Hub**: Formel, rechnet sich aus «Themen» und wird nie geschrieben. «Primär-Hub (manuell)» ist die Handkorrektur des Users und bleibt leer.
 
 ### Inhaltliche Analyse
 
@@ -138,7 +155,7 @@ Zusätzliche Informationen die in keinem anderen Feld Platz hatten:
 ### Links und leere Felder
 - **NotebookLM**: Leer lassen
 - **Rating**: Leer lassen  
-- **LearningItems**: Leer lassen
+- **LearningItems**: Leer lassen (Relation)
 
 ## Schritt 4: Notion-Integration
 
@@ -158,17 +175,19 @@ parent: {
 ```javascript
 properties: {
   "Title": "Paper-Titel hier",
-  "Status": "To Read",
+  "Reading Status": "To Read",
+  "Source Quality": "Primärquelle",
   "Typ": "Paper",
   "Topics": ["NLP", "Machine Learning"],  // Array
   "UseCase": ["Strategy", "Education"],   // Array
   "Zielgruppe": ["Executives"],           // Array
+  "Themen": ["https://app.notion.com/p/<id>"],  // Array von Seiten-URLs aus dem Themen-Hub
   "Summary": "3-4 Sätze Summary hier...",
   "Authors": "Autor1, Autor2, Autor3",
   "date:Publication:start": "2024-03-15",  // YYYY-MM-DD Format!
   "date:Publication:is_datetime": 0,
-  "PDF_Link": "https://arxiv.org/abs/...",
-  "Google Drive File": "https://drive.google.com/...",
+  "Primary Source Link": "https://arxiv.org/abs/...",
+  "PDF_Link": "https://arxiv.org/pdf/...",  // oder Google Drive Link; ohne Datei weglassen
   "Notes": "Zusätzliche Informationen..."
 }
 ```
@@ -178,6 +197,7 @@ properties: {
 - Datumsformat in properties: YYYY-MM-DD (nicht DD/MM/YYYY!)
 - Multi-Select Felder sind Arrays: `["Option1", "Option2"]`
 - Leere Felder (Rating, NotebookLM, LearningItems) NICHT in properties aufnehmen
+- `Primär-Hub` und `Primär-Hub (manuell)` NICHT in properties aufnehmen
 - Field-Namen sind case-sensitive
 
 ## Schritt 5: Reporting
@@ -263,7 +283,7 @@ Bei Papers zu folgenden Themen besondere Sorgfalt:
 ## Best Practices
 
 1. **Kontext zuerst**: IMMER `references/user-context.md` und `references/notion-fields.md` konsultieren
-2. **Vollständigkeit**: Alle 18 Felder beachten, auch wenn einige leer bleiben
+2. **Vollständigkeit**: Alle Felder aus dem Property-Mapping beachten, auch wenn einige leer bleiben
 3. **Qualität vor Quantität**: Summary ist das wichtigste Feld - investiere hier die meiste Sorgfalt
 4. **Systematisch**: Ein Paper nach dem anderen, keine Parallelverarbeitung
 5. **Transparenz**: Bei Unsicherheiten oder fehlenden Infos offen kommunizieren

@@ -204,7 +204,8 @@ Wenn du eine neue Notion-Datenbank einrichtest, sollte sie folgende Properties e
 | Property | Typ | Erforderlich |
 |---|---|---|
 | Title | Title | ✅ |
-| Status | Select | ✅ |
+| Reading Status | Select | ✅ |
+| Source Quality | Select | ✅ |
 | Typ | Select | ✅ |
 | Topics | Multi-Select | ✅ |
 | UseCase | Multi-Select | ✅ |
@@ -212,12 +213,13 @@ Wenn du eine neue Notion-Datenbank einrichtest, sollte sie folgende Properties e
 | Summary | Rich Text | ✅ |
 | Authors | Rich Text | ✅ |
 | Publication | Date | ✅ |
-| PDF_Link | URL | ✅ |
-| Google Drive File | URL | Optional |
+| Primary Source Link | URL | ✅ |
+| PDF_Link | URL | Optional |
+| Themen | Relation | Optional |
 | NotebookLM | URL | Optional |
 | Notes | Rich Text | Optional |
 | Rating | Select | Optional |
-| LearningItems | Rich Text | Optional |
+| LearningItems | Relation | Optional |
 
 Siehe `references/notion-fields.md` für detaillierte Felddefinitionen und erlaubte Werte.
 
