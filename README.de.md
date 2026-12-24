@@ -107,11 +107,11 @@ notion-ai-papers/
 
 Erforderliche Felder (siehe `references/notion-fields.md` für Details):
 
-* **Basis**: Title, Status, Typ
-* **Klassifikation**: Topics, UseCase, Zielgruppe
+* **Basis**: Title, Reading Status, Typ, Source Quality
+* **Klassifikation**: Topics, UseCase, Zielgruppe, Themen
 * **Metadaten**: Authors, Publication, PDF\_Link
 * **Inhalt**: Summary, Notes
-* **Links**: Google Drive File, NotebookLM
+* **Links**: Primary Source Link, NotebookLM
 * **Bewertung**: Rating, LearningItems
 
 ### Anpassung an eigene Notion-Datenbank

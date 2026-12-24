@@ -7,6 +7,16 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+- Relation `Themen` (topic hub): 1-3 entries by main contribution, at least one hub, narrow use of the AI Evaluation hub; `Primär-Hub` is never written
+- Fields `Source Quality` and `Primary Source Link`; current options for Topics and Zielgruppe
+
+### Fixed
+- `Reading Status` instead of `Status`: the old mapping wrote "To Read" into the status field meant for tools
+- `Google Drive File` removed, the property no longer exists; a Drive link now goes into `PDF_Link`
+
 ## [1.1.0] - 2026-02-18
 
 ### Added

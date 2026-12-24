@@ -107,11 +107,11 @@ notion-ai-papers/
 
 Required fields (see `references/notion-fields.md` for details):
 
-* **Basic**: Title, Status, Type
-* **Classification**: Topics, UseCase, Target Audience
+* **Basic**: Title, Reading Status, Type, Source Quality
+* **Classification**: Topics, UseCase, Target Audience, Themen (topic hub)
 * **Metadata**: Authors, Publication, PDF\_Link
 * **Content**: Summary, Notes
-* **Links**: Google Drive File, NotebookLM
+* **Links**: Primary Source Link, NotebookLM
 * **Rating**: Rating, LearningItems
 
 ### Adapting to Your Own Notion Database
